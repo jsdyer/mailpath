@@ -1,0 +1,25 @@
+{
+  "id": "mailpath",
+  "title": "Mail Path",
+  "description": "Trace the relay hops and authentication results recorded in the headers of an email you received.",
+  "category": "security",
+  "tags": [
+    "email",
+    "headers",
+    "smtp",
+    "spf",
+    "dkim",
+    "dmarc",
+    "arc",
+    "privacy"
+  ],
+  "icon": "mail",
+  "url": "/mailpath/",
+  "source": "https://github.com/jsdyer/mailpath",
+  "hosting": "project",
+  "access": "browser",
+  "data_info": {
+    "mode": "local",
+    "detail": "Open an email or paste its original headers. Relay times and reported authentication results are read locally."
+  }
+}
