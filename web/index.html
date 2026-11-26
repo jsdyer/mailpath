@@ -2,15 +2,23 @@
 <html lang="en-CA">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#17201c"><meta name="description" content="Trace reported email relays and authentication results locally.">
+<meta name="theme-color" content="#17201c"><meta name="description" content="Read email relay hops and reported SPF, DKIM and DMARC results from pasted headers or a saved EML file, privately in your browser.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'self'">
-<title>Mail Path · CoolCode</title><link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script>
+<title>Email Header Analyzer · CoolCode</title><link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script>
 <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+
+  <link rel="canonical" href="https://coolcode.ca/mailpath/">
+  <meta property="og:url" content="https://coolcode.ca/mailpath/">
+  <meta property="og:title" content="Email Header Analyzer · CoolCode">
+  <meta property="og:description" content="Read email relay hops and reported SPF, DKIM and DMARC results from pasted headers or a saved EML file, privately in your browser.">
+  <meta property="og:type" content="website">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Email Header Analyzer", "alternateName": "Mail Path", "description": "Read email relay hops and reported SPF, DKIM and DMARC results from pasted headers or a saved EML file, privately in your browser.", "url": "https://coolcode.ca/mailpath/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"}}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to header analyzer</a>
 <header class="mast"><div class="wrap"><a href="../">CoolCode.ca</a><button id="theme" type="button" aria-label="Dark mode" aria-pressed="false" hidden>◐</button></div></header>
-<section class="hero"><div class="wrap"><div><h1>Mail Path</h1><p>Trace reported email relays, compare timestamps, and see which servers reported SPF, DKIM, or DMARC results.</p></div><aside><strong>Analyzed in this tab</strong><p>No message data leaves the page. Exported reports retain server names, IPs, and times. Review them before sharing.</p></aside></div></section>
+<section class="hero"><div class="wrap"><div><small>Mail Path</small><h1>Email header analyzer</h1><p>Paste headers to trace an email’s delivery and read its authentication results.</p>
+<p class="start-links"><a href="#paste">Paste headers</a> <button id="example" type="button" hidden>Explore a sample email</button></p></div><aside><strong>Analyzed in this tab</strong><p>No message data leaves the page. Exported reports retain server names, IPs, and times. Review them before sharing.</p></aside></div></section>
 <main id="main" class="wrap">
 <section class="box" id="input" aria-labelledby="input-title">
 <h2 id="input-title">Open message headers</h2>
@@ -25,7 +33,7 @@
 <div class="row actions"><button id="analyse" class="primary" type="button">Analyze headers</button><button id="choose" type="button">Open EML or text</button><input id="file" type="file" accept=".eml,.txt,message/rfc822,text/plain" hidden><button id="clear" type="button">Clear</button></div>
 <p id="status" class="status" role="status" aria-live="polite">Paste the headers from a received message, or open its .eml file.</p>
 </section>
-<div id="report" hidden>
+<div id="report" tabindex="-1" hidden>
 <section class="box" aria-labelledby="route-title">
 <div class="row between"><h2 id="route-title">Reported delivery path</h2><button id="export" type="button">Download report JSON</button></div>
 <div id="stats" class="stats"></div>
@@ -33,7 +41,7 @@
 <p id="no-hops" hidden>No Received header fields were available.</p><ol id="hops" class="path"></ol>
 </section>
 <section class="box" aria-labelledby="auth-title"><h2 id="auth-title">Authentication observations</h2>
-<p class="muted">Results are recorded claims. The app reads them without contacting DNS or rechecking signed content. Use DNS Lens separately to inspect currently published mail policy.</p>
+<p class="muted">Results are recorded claims. The app reads them without contacting DNS or rechecking signed content. <a href="/field-notes/reading-email-authentication/">Read the guide to checking SPF, DKIM and DMARC</a>.</p>
 <div class="scroll"><table><thead><tr><th scope="col">Check</th><th scope="col">Result</th><th scope="col">Reporting server</th><th scope="col">Reported domain</th><th scope="col">Field</th></tr></thead><tbody id="auth"></tbody></table></div>
 <h3>DKIM signing domains and selectors</h3>
 <p class="muted">Use these values in <a href="../dnslens/">DNS Lens</a> to inspect the currently published key. A published key does not verify a message signature.</p>

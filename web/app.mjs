@@ -1,5 +1,6 @@
 import { $, announce, downloadJSON, el, installTheme, stat, table, tag, wireDrop } from './ui.mjs';
 import { parseMail } from './model.mjs';
+import { SAMPLE } from './sample.mjs';
 
 let report = null;
 let generation = 0;
@@ -78,6 +79,14 @@ async function open(file) {
     if (current === generation) announce(error.message, true);
   }
 }
+
+$('example').hidden = false;
+$('example').addEventListener('click', () => {
+  generation++;
+  show(parseMail(SAMPLE), false);
+  announce('Sample email with three reported relays and three authentication results. Your own input stays in the text box.');
+  $('report').focus();
+});
 
 $('analyse').addEventListener('click', analyse);
 $('clear').addEventListener('click', clear);

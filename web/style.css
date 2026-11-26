@@ -99,3 +99,6 @@ ol.path { list-style: none; counter-reset: hops; padding: 0; }
 .header-help { margin: .65rem 0 1rem; }
 .header-help summary { cursor: pointer; font-weight: 650; }
 .header-help li { margin: .4rem 0; }
+
+.hero .start-links { display:flex; align-items:center; flex-wrap:wrap; gap:.7rem; margin-top:1rem; }
+.start-links a { color:inherit; }

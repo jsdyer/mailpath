@@ -1,7 +1,7 @@
 {
   "id": "mailpath",
-  "title": "Mail Path",
-  "description": "Trace the relay hops and authentication results recorded in the headers of an email you received.",
+  "title": "Email Header Analyzer",
+  "description": "Read email relay hops and reported SPF, DKIM and DMARC results from pasted headers or a saved EML file, privately in your browser.",
   "category": "security",
   "tags": [
     "email",
@@ -11,7 +11,8 @@
     "dkim",
     "dmarc",
     "arc",
-    "privacy"
+    "privacy",
+    "Mail Path"
   ],
   "icon": "mail",
   "url": "/mailpath/",

@@ -1,6 +1,6 @@
 # Mail Path
 
-Mail Path traces the relay hops and authentication results recorded in an email’s headers. Paste the headers of a message you received, or open a local .eml or text file. The route and JSON export show reported relay addresses, timestamps, delays and recognized authentication claims.
+The Email Header Analyzer, Mail Path, opens a synthetic sample with three relay hops. You can switch back to the headers you pasted at any time. Mail Path traces the relay hops and authentication results recorded in an email’s headers. Paste the headers of a message you received, or open a local .eml or text file. The route and JSON export show reported relay addresses, timestamps, delays and recognized authentication claims.
 
 Message files stay in the browser. Imports inspect a bounded prefix of at most 500,000 bytes. Parsing stops at the end of the header block. Reports omit message content, local mailbox identifiers and signature values. They retain relay addresses, domains and timestamps, so review an export before sharing. A paste remains visible in its input until cleared.
 
